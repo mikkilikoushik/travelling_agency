@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ttravelling agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/backend/styles.css">
+</head>
+<body>
+<div class="frame">
+  <div class="page">
+
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="travelling agency">È</a>
+      <nav>
+        <a href="#india">India</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book">Book</a>
+        <a href="#transport">Getting here</a>
+        <a href="/places">Nearby places</a>
+        <a href="/login" id="account-link">Log in</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact us</a>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="thumbs" role="group" aria-label="Gallery">
+            <button class="thumb" type="button" aria-label="Courtyard pool framed by palms">
+              <img src='/static/image/pool.jpg' alt="">
+            </button>
+            <button class="thumb" type="button" aria-label="Arched stone passage">
+              <img src="/static/image/passage.jpg" alt="">
+            </button>
+            <button class="thumb is-active" type="button" aria-label="Riad courtyard with lanterns" aria-pressed="true">
+              <img src="/static/image/patio.jpg" alt="">
+            </button>
+          </div>
+          <h1 class="hero-title">travelling agency<span>Marrakech</span></h1>
+          <p class="hero-sub">Your sanctuary in the heart of the medina</p>
+          <a class="btn" href="#book">Book your stay</a>
+        </div>
+
+        <figure class="panel">
+          <img src="/static/image/pool.jpg" alt="Courtyard pool framed by palms">
+          <img src="/static/image/passage.jpg" alt="Arched stone passage">
+          <img src="/static/image/patio.jpg" alt="Riad courtyard with lanterns" class="is-visible">
+          <figcaption>Authentic Moroccan</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="india">
+        <h2>India · curated journeys</h2>
+        <p class="sub">
+          Multi-day itineraries across India, organised with our partners on the
+          ground in Delhi, Agra, Jaipur, Goa and Hyderabad. Flights, drivers,
+          guides and hotels are bundled — you just pick the route.
+        </p>
+
+        <div class="suite-notes" role="list">
+          <span role="listitem">Private driver</span>
+          <span role="listitem">English-speaking guide</span>
+          <span role="listitem">Hotels included</span>
+          <span role="listitem">Min 2 travellers</span>
+        </div>
+
+        <p class="notice" id="india-notice"></p>
+
+        <ul class="suites tours" id="india-list">
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/tajmahal.jpg"
+                   alt="The Taj Mahal at sunrise reflected in the long water channel"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">3 days · Golden Triangle</span>
+              <h3>Delhi · Agra · Jaipur</h3>
+              <p>
+                The classic first route through India: Old Delhi's lanes, the Taj
+                Mahal at sunrise, and the pink sandstone of Jaipur. Private driver
+                throughout, with guides in each city.
+              </p>
+              <ul class="tour-facts">
+                <li>3 nights</li>
+                <li>Private car</li>
+                <li>B&amp;B</li>
+              </ul>
+              <ul class="amenities">
+                <li>Taj Mahal</li>
+                <li>Amber Fort</li>
+                <li>Humayun's Tomb</li>
+              </ul>
+              <p class="tour-price"><strong>$680</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/Basilica_of_Bom_Jesus.jpg"
+                   alt="Baroque facade of the Basilica of Bom Jesus in Old Goa"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">5 days · Goa &amp; the Konkan coast</span>
+              <h3>Old Goa &amp; the coast</h3>
+              <p>
+                Portuguese churches in Old Goa, then south along the Konkan coast
+                through fishing villages, spice farms and quiet beaches. Ends with
+                two nights in a beach house near Palolem.
+              </p>
+              <ul class="tour-facts">
+                <li>5 nights</li>
+                <li>Driver + guide</li>
+                <li>Half board</li>
+              </ul>
+              <ul class="amenities">
+                <li>Bom Jesus</li>
+                <li>Spice farm</li>
+                <li>Beach house</li>
+              </ul>
+              <p class="tour-price"><strong>$950</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/GolcondaFort.jpg"
+                   alt="Granite ramparts and gateways of Golconda Fort in Hyderabad"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">4 days · Deccan heritage</span>
+              <h3>Hyderabad · Golconda &amp; the Nizams</h3>
+              <p>
+                The granite fort at Golconda, the Nizam's Chowmahalla Palace, and
+                a day in the old bazaars around Charminar. Evenings are for biryani
+                — a different kitchen every night.
+              </p>
+              <ul class="tour-facts">
+                <li>4 nights</li>
+                <li>Private car</li>
+                <li>B&amp;B</li>
+              </ul>
+              <ul class="amenities">
+                <li>Golconda</li>
+                <li>Chowmahalla</li>
+                <li>Charminar</li>
+              </ul>
+              <p class="tour-price"><strong>$720</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/Hampi.jpg"
+                   alt="Vijayanagara temple ruins among granite boulders at Hampi"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">6 days · Karnataka ruins</span>
+              <h3>Hampi · Badami · Aihole</h3>
+              <p>
+                The Vijayanagara capital at Hampi, then north to the rock-cut
+                temples at Badami and the early Chalukyan shrines at Aihole and
+                Pattadakal. A slow, boulder-and-temple itinerary.
+              </p>
+              <ul class="tour-facts">
+                <li>6 nights</li>
+                <li>Driver + guide</li>
+                <li>B&amp;B</li>
+              </ul>
+              <ul class="amenities">
+                <li>Hampi</li>
+                <li>Badami caves</li>
+                <li>Aihole</li>
+              </ul>
+              <p class="tour-price"><strong>$880</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/Khajuraho_Temples.jpg"
+                   alt="Carved sandstone spires of the Khajuraho temples"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">4 days · Central India</span>
+              <h3>Khajuraho &amp; Varanasi</h3>
+              <p>
+                The carved temples at Khajuraho, then a flight to Varanasi for the
+                ghats at dawn and the evening aarti on the Ganges. A short, intense
+                route with a guide throughout.
+              </p>
+              <ul class="tour-facts">
+                <li>4 nights</li>
+                <li>Flight + car</li>
+                <li>B&amp;B</li>
+              </ul>
+              <ul class="amenities">
+                <li>Khajuraho</li>
+                <li>Ganges ghats</li>
+                <li>Boat at dawn</li>
+              </ul>
+              <p class="tour-price"><strong>$790</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+          <li class="place tour">
+            <div class="place-media">
+              <img src="/static/image/places/Jaisalmer_Fort.jpg"
+                   alt="Golden sandstone walls of Jaisalmer Fort in Rajasthan"
+                   loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="place-body">
+              <span class="place-tag">5 days · Rajasthan desert</span>
+              <h3>Jaisalmer &amp; Hawa Mahal</h3>
+              <p>
+                The golden fort at Jaisalmer, a night in the Thar desert, then east
+                to Jaipur's Hawa Mahal and the bazaars of the old city. Camel ride
+                and desert camp included.
+              </p>
+              <ul class="tour-facts">
+                <li>5 nights</li>
+                <li>Private car</li>
+                <li>Half board</li>
+              </ul>
+              <ul class="amenities">
+                <li>Jaisalmer Fort</li>
+                <li>Desert camp</li>
+                <li>Hawa Mahal</li>
+              </ul>
+              <p class="tour-price"><strong>$920</strong> / person</p>
+              <a class="tour-cta" href="#contact">Enquire</a>
+            </div>
+          </li>
+
+        </ul>
+
+        <p class="fine">
+          Prices are per person based on two sharing, and include hotels, a private
+          car with driver, an English-speaking guide and entry fees listed. Flights
+          to and from India are not included. Tell us at reception or use the
+          contact form below.
+        </p>
+      </section>
+
+      <section class="section" id="reviews">
+        <h2>Guests say</h2>
+
+        <ul class="reviews" id="reviews-list">
+
+          <li>
+            <blockquote>
+              We arrived at midnight after a delayed flight and were met with mint tea
+              and a plate of dates. Four nights later we still didn't want to leave.
+              The courtyard at dusk, with the lanterns coming on one by one, is the
+              whole reason to stay here.
+            </blockquote>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <cite>Hannah &amp; Tom · London · Medina walking tour</cite>
+          </li>
+
+          <li>
+            <blockquote>
+              The Agafay dinner is worth every euro. You ride out at golden hour, eat
+              under the stars, and then it goes quiet, and you're just sitting there
+              with the fire in front of you and the Atlas faint on the horizon.
+            </blockquote>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <cite>Camille R. · Lyon · Agafay desert sunset &amp; dinner</cite>
+          </li>
+
+          <li>
+            <blockquote>
+              Travelled with two small children and the Atlas day was perfect — a
+              patient guide, a proper lunch with a family, and back at the riad before
+              they got tired. The staff learned the kids' names on the first morning.
+            </blockquote>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <cite>The Okafor family · Bristol · Atlas Mountains &amp; Berber villages</cite>
+          </li>
+
+          <li>
+            <blockquote>
+              A genuinely well-paced cooking class. We shopped the market with the
+              cook, made a lamb tagine and three salads, and ate it all on the terrace
+              at sunset. The recipes have actually worked at home since.
+            </blockquote>
+            <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span>
+            <cite>Marco B. · Milan · Cooking class in the riad</cite>
+          </li>
+
+          <li>
+            <blockquote>
+              Small things done well: the Essaouira driver was punctual, the car was
+              cool, and the day was ours to shape once we got there. No forced stops
+              at carpet shops, no commission routine — just the coast and a long
+              afternoon.
+            </blockquote>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <cite>Priya S. · Mumbai · Essaouira day trip</cite>
+          </li>
+
+          <li>
+            <blockquote>
+              Third time in Marrakech, first time a riad arranged everything without a
+              single email going astray. Two tours, a hammam, and a driver to the
+              airport, all booked at reception over tea.
+            </blockquote>
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <cite>Jonas W. · Copenhagen · Ourika Valley &amp; waterfalls</cite>
+          </li>
+
+        </ul>
+      </section>
+
+      <section class="section book" id="book">
+        <h2>Book a tour</h2>
+        <div id="ticket" hidden></div>
+        <form class="form" id="booking-form" action="https://api.web3forms.com/submit" method="POST" >
+          <input type="hidden" name="access_key" value="03befde3-0b62-4f99-9746-cce189561cb8">
+          <label>Name <input name="name" required minlength="2"></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Tour
+            <select name="tour_id" id="tour-select">
+              <optgroup label="India">
+                <option value="golden-triangle">Delhi · Agra · Jaipur</option>
+                <option value="goa">Old Goa &amp; the coast</option>
+                <option value="hyderabad">Hyderabad · Golconda &amp; the Nizams</option>
+                <option value="hampi">Hampi · Badami · Aihole</option>
+                <option value="khajuraho">Khajuraho &amp; Varanasi</option>
+                <option value="rajasthan">Jaisalmer &amp; Hawa Mahal</option>
+              </optgroup>
+            </select>
+          </label>
+          <label>People <input name="people" type="number" min="1" max="8" value="2" required></label>
+          <label>Date <input name="date" type="date" required></label>
+          <label>Preferred time
+            <select name="time">
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Request tour</button>
+          <p class="notice" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section" id="transport">
+        <h2>Getting here</h2>
+        <form class="form" id="transport-form" action="https://api.web3forms.com/submit" method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="access_key" value="03befde3-0b62-4f99-9746-cce189561cb8">
+          <label>Travel by
+            <select name="mode">
+              <option value="flight">Flight</option>
+              <option value="train">Train</option>
+              <option value="bus">Bus</option>
+            </select>
+          </label>
+          <label>Passengers <input name="passengers" type="number" min="1" max="9" value="1" required></label>
+          <label>From <input name="origin" required minlength="2"></label>
+          <label>To <input name="destination" required minlength="2"></label>
+          <label>Depart on <input name="depart_on" type="date" required></label>
+          <label>Name <input name="name" required minlength="2"></label>
+          <label>Email <input name="email" type="email" required></label>
+          <button class="btn" type="submit">Request tickets</button>
+          <p class="notice" role="status"></p>
+        </form>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="03befde3-0b62-4f99-9746-cce189561cb8">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Message<textarea name="message" rows="4" required minlength="5"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="notice" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+ 
+    <footer class="footer">© <span id="year"></span> Riad Lumière, Medina of Marrakech</footer>
+  </div>
+</div>
+<script src="/static/backend/script.js"></script>
+</body>
+</html>

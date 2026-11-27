@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account · Riad Lumière</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<div class="frame">
+  <div class="page">
+
+    <header class="nav">
+      <a class="logo" href="/index" aria-label="Riad Lumière home"> <- </a>
+      <nav>
+        <a href="/index">home</a>
+      </nav>
+      <a class="nav-cta" href="index.html#contact">Contact us</a>
+    </header>
+
+    <main>
+      <!-- Shown when logged out -->
+      <section class="section narrow" id="auth-view">
+        <h1 class="title" id="auth-title">Log in</h1>
+        <p class="sub" id="auth-sub">Log in to see your bookings.</p>
+
+        <form class="form auth" id="auth-form">
+          <label id="name-field" hidden>Name <input name="name" minlength="2" maxlength="100"></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Password <input name="password" type="password" minlength="1" maxlength="128" required></label>
+          <button class="btn" type="submit" id="auth-submit">Log in</button>
+          <p class="notice" id="auth-notice" role="status"></p>
+        </form>
+
+        <p class="fine">
+          <span id="auth-switch-text">New here? </span>
+          <a href="/register"><button class="link" type="button" id="auth-switch">Create an account</button></a>
+        </p>
+      </section>
+
+      <!-- Shown when logged in -->
+      <section class="section narrow" id="account-view" hidden>
+        <h1 class="title" id="account-name">Hi</h1>
+        <p class="sub" id="account-email"></p>
+        <p class="sub">Your booking requests will appear here once we confirm them. For now, your reference numbers are in your confirmation emails.</p>
+        <p><a class="btn ghost" href="index.html#book">Book a stay</a></p>
+        <p class="fine"><button class="link" type="button" id="logout">Log out</button></p>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Riad Lumière, Medina of Marrakech</footer>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

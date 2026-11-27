@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearby places to see · Riad Lumière</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/static/backend/place.css">
+</head>
+<body>
+<div class="frame">
+  <div class="page">
+
+    <header class="nav">
+      <a class="logo" href="index.html" aria-label="Riad Lumière home">È</a>
+      <nav>
+        <a href="/index">home</a>
+        <a href="/index#reviews">Reviews</a>
+        <a href="/index#book">Book</a>
+        <a href="/login" id="account-link">Log in</a>
+      </nav>
+      <a class="nav-cta" href="index.html#contact">Contact us</a>
+    </header>
+
+    <main>
+      <section class="section" id="places">
+        <h1 class="title">Nearby places to see</h1>
+        <p class="sub">A few of the best sights in the medina, and sights in India. Use the filters to narrow the map and the cards together.</p>
+
+        <div id="map"></div>
+
+        <div class="filters" role="group" aria-label="Filter places">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="gardens" aria-pressed="false">Gardens</button>
+          <button class="filter" type="button" data-filter="historic" aria-pressed="false">Historic sites</button>
+          <button class="filter" type="button" data-filter="markets" aria-pressed="false">Markets and food</button>
+          <button class="filter" type="button" data-filter="india" aria-pressed="false">India</button>
+        </div>
+
+        <ul class="places" id="places-list"></ul>
+
+        <p class="fine">Opening hours and ticket prices change. Check before you go.</p>
+        <p class="credit" id="credit"></p>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Riad Lumière, Medina of Marrakech</footer>
+  </div>
+</div>
+
+<script>
+  // Photos go in image/places/ with the file names below.
+  // If a file is missing, the coloured block shows instead.
+  const PLACES = [
+    {
+      name: "Basilica of Bom Jesus",
+      category: "churches",
+      label: "UNESCO heritage",
+      image: "/static/image/places/Basilica_of_Bom_Jesus.jpg",
+      text: "A 16th-century Baroque church in Old Goa that holds the mortal remains of St. Francis Xavier. Its gilded interior and carved facade are among the finest colonial-era buildings in India.",
+      best: "Morning, when the light is soft and the church is quiet",
+    },
+    {
+      name: "Taj Mahal",
+      category: "india",
+      label: "Monument · Agra",
+      image: "/static/image/places/tajmahal.jpg",
+      text: "A white marble mausoleum built by Shah Jahan between 1632 and 1653 for his wife, Mumtaz Mahal. It sits on the banks of the Yamuna River in Agra and has been a UNESCO World Heritage Site since 1983.",
+      best: "Sunrise, when the marble glows pink and the crowds are smaller",
+    },
+    {
+      name: "Golconda Fort",
+      category: "india",
+      label: "Fort · Hyderabad",
+      image: "/static/image/places/GolcondaFort.jpg",
+      text: "A granite fort built by the Qutb Shahi rulers, known for its acoustics and its history of diamond trading. The sound and light show runs in the evening.",
+      best: "Late afternoon, for the sound and light show",
+    },
+    {
+      name: "Chowmahalla Palace",
+      category: "india",
+      label: "Palace · Hyderabad",
+      image: "/static/image/places/chowmahalla-palace.jpg",
+      text: "The former seat of the Nizams of Hyderabad, with courtyards, fountains and a collection of royal carriages and documents.",
+      best: "Mid-morning",
+    },
+    {
+       name: "Hampi",
+      category: "ruins",
+      label: "UNESCO heritage",
+      image: "/static/image/places/Hampi.jpg",
+      text: "The ruins of the Vijayanagara Empire's capital in Karnataka, set among giant granite boulders along the Tungabhadra River. Its temples and bazaars date from the 14th to 16th centuries.",
+      best: "Early morning or late afternoon, when the stone is cooler",
+    },
+    {
+      name: "Khajuraho Temples",
+      category: "temples",
+      label: "Carved temples",
+      image: "/static/image/places/Khajuraho_Temples.jpg",
+      text: "A group of 10th- and 11th-century Hindu and Jain temples in Madhya Pradesh, known for their intricate sandstone carvings of deities, dancers, and daily life.",
+      best: "Morning, when the western group is less crowded",
+    },
+    {
+      name: "Jaisalmer Fort",
+      category: "forts",
+      label: "Golden fort",
+      image: "static/image/places/Jaisalmer_Fort.jpg",
+      text: "A living fort in Rajasthan built of golden sandstone in 1156. It still has homes, shops, and narrow lanes inside its walls, and it stands out sharply against the Thar Desert.",
+      best: "Sunset, when the sandstone glows gold",
+    },
+    {
+      name: "Hawa Mahal",
+      category: "palaces",
+      label: "Palace of Winds",
+      image: "static/image/places/Hawa_Mahal.jpg",
+      text: "A 1799 palace in Jaipur, Rajasthan, with 953 small latticed windows. Built so royal women could watch street life unseen, it is a pink sandstone landmark in the old city.",
+      best: "Morning, for the soft light on the facade",
+    },
+  ];
+
+  // Latitude, longitude. Check each one by right-clicking the spot in Google Maps.
+  const COORDS = {
+    "Jardin Majorelle": [31.6416, -8.0033],
+    "Taj Mahal": [27.1751, 78.0421],
+    "Golconda Fort": [17.3833, 78.4011],
+    "Chowmahalla Palace": [17.3568, 78.4726],
+    "Ben Youssef Madrasa": [31.6330, -7.9885],
+    "Saadian Tombs": [31.6170, -7.9880],
+    "Koutoubia Mosque": [31.6236, -7.9936],
+    "Jemaa el-Fnaa": [31.6259, -7.9891],
+  };
+
+  // Filled in by initMap() once Google Maps has loaded.
+  let map = null;
+  let info = null;
+  const markers = {};
+  let currentFilter = "all";
+
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function render() {
+    document.getElementById("places-list").innerHTML = PLACES.map((p) => `
+      <li class="place" data-category="${p.category}">
+        <div class="place-media">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">
+        </div>
+        <div class="place-body">
+          <span class="place-tag">${esc(p.label)}</span>
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.text)}</p>
+          <p class="best">Best time: ${esc(p.best)}</p>
+        </div>
+      </li>`).join("");
+  }
+
+  // Filter tabs: update the cards and the map markers together.
+  function initFilters() {
+    const buttons = document.querySelectorAll(".filter");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        document.querySelectorAll(".place").forEach((li) => {
+          li.hidden = currentFilter !== "all" && li.dataset.category !== currentFilter;
+        });
+        applyMapFilter(currentFilter);
+      });
+    });
+  }
+
+  
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("credit").textContent =
+      "Photos: Wikimedia Commons, licensed under CC BY-SA. Add the photographers' names here.";
+    render();
+    initFilters();
+  });
+</script>
+
+
+</body>
+</html>
