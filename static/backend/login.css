@@ -257,7 +257,7 @@ button { font: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: .85rem 1.7rem;
+  padding: .85rem 1.7rem ;
   border: 1px solid var(--ink);
   border-radius: var(--pill);
   background: var(--ink);

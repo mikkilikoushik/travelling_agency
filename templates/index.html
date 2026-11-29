@@ -16,7 +16,7 @@
     <header class="nav">
       <a class="logo" href="#top" aria-label="travelling agency">È</a>
       <nav>
-        <a href="#india">India</a>
+        <a href="#india">Package</a>
         <a href="#reviews">Reviews</a>
         <a href="#book">Book</a>
         <a href="#transport">Getting here</a>
@@ -30,31 +30,23 @@
       <section class="hero" id="top">
         <div class="hero-copy">
           <div class="thumbs" role="group" aria-label="Gallery">
-            <button class="thumb" type="button" aria-label="Courtyard pool framed by palms">
-              <img src='/static/image/pool.jpg' alt="">
-            </button>
-            <button class="thumb" type="button" aria-label="Arched stone passage">
-              <img src="/static/image/passage.jpg" alt="">
-            </button>
             <button class="thumb is-active" type="button" aria-label="Riad courtyard with lanterns" aria-pressed="true">
-              <img src="/static/image/patio.jpg" alt="">
+              <img src="/static/image/logo.jpg" alt="">
             </button>
           </div>
-          <h1 class="hero-title">travelling agency<span>Marrakech</span></h1>
+          <h1 class="hero-title">travelling agency<span>Travell the way you like</span></h1>
           <p class="hero-sub">Your sanctuary in the heart of the medina</p>
           <a class="btn" href="#book">Book your stay</a>
         </div>
 
         <figure class="panel">
-          <img src="/static/image/pool.jpg" alt="Courtyard pool framed by palms">
-          <img src="/static/image/passage.jpg" alt="Arched stone passage">
-          <img src="/static/image/patio.jpg" alt="Riad courtyard with lanterns" class="is-visible">
-          <figcaption>Authentic Moroccan</figcaption>
+          <img src="/static/image/logo.jpg" alt="Riad courtyard with lanterns" class="is-visible">
+          <figcaption>Travell the way you like</figcaption>
         </figure>
       </section>
 
       <section class="section" id="india">
-        <h2>India · curated journeys</h2>
+        <h2>Packages</h2>
         <p class="sub">
           Multi-day itineraries across India, organised with our partners on the
           ground in Delhi, Agra, Jaipur, Goa and Hyderabad. Flights, drivers,
@@ -89,7 +81,7 @@
               <ul class="tour-facts">
                 <li>3 nights</li>
                 <li>Private car</li>
-                <li>B&amp;B</li>
+                
               </ul>
               <ul class="amenities">
                 <li>Taj Mahal</li>
@@ -147,7 +139,6 @@
               <ul class="tour-facts">
                 <li>4 nights</li>
                 <li>Private car</li>
-                <li>B&amp;B</li>
               </ul>
               <ul class="amenities">
                 <li>Golconda</li>
@@ -176,7 +167,6 @@
               <ul class="tour-facts">
                 <li>6 nights</li>
                 <li>Driver + guide</li>
-                <li>B&amp;B</li>
               </ul>
               <ul class="amenities">
                 <li>Hampi</li>
@@ -205,7 +195,6 @@
               <ul class="tour-facts">
                 <li>4 nights</li>
                 <li>Flight + car</li>
-                <li>B&amp;B</li>
               </ul>
               <ul class="amenities">
                 <li>Khajuraho</li>
@@ -362,7 +351,6 @@
       <section class="section" id="transport">
         <h2>Getting here</h2>
         <form class="form" id="transport-form" action="https://api.web3forms.com/submit" method="POST">
-          {% csrf_token %}
           <input type="hidden" name="access_key" value="03befde3-0b62-4f99-9746-cce189561cb8">
           <label>Travel by
             <select name="mode">

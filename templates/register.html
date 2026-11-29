@@ -3,171 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact / Signup Form</title>
-  <style>
-    /* ============================================================
-       Form styles
-       ============================================================ */
-    :root {
-      --form-bg:        #ffffff;
-      --form-text:      #1f2933;
-      --form-muted:     #6b7280;
-      --form-border:    #d1d5db;
-      --form-border-hv: #9ca3af;
-      --form-focus:     #2563eb;
-      --form-focus-ring: rgba(37, 99, 235, 0.25);
-      --form-danger:    #dc2626;
-      --form-success:   #16a34a;
-      --form-radius:    10px;
-      --form-gap:       1.1rem;
-      --form-pad:       1.75rem;
-      --form-shadow:    0 4px 20px rgba(0, 0, 0, 0.06);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1rem;
-      background: #f5f7fa;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--form-text);
-    }
-
-    .form {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      flex-direction: column;
-      gap: var(--form-gap);
-      padding: var(--form-pad);
-      background: var(--form-bg);
-      border: 1px solid #e5e7eb;
-      border-radius: var(--form-radius);
-      box-shadow: var(--form-shadow);
-      font-size: 0.95rem;
-    }
-
-    .form h1 {
-      margin: 0 0 0.25rem;
-      font-size: 1.35rem;
-      font-weight: 600;
-    }
-
-    .form p.subtitle {
-      margin: 0 0 0.5rem;
-      font-size: 0.9rem;
-      color: var(--form-muted);
-    }
-
-    .form label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font-weight: 500;
-    }
-
-    .form label.checkbox {
-      flex-direction: row;
-      align-items: center;
-      gap: 0.55rem;
-      font-weight: 400;
-      color: var(--form-muted);
-      cursor: pointer;
-    }
-
-    .form label.checkbox input[type="checkbox"] {
-      width: 1rem;
-      height: 1rem;
-      accent-color: var(--form-focus);
-      cursor: pointer;
-    }
-
-    .form input[type="text"],
-    .form input[type="email"],
-    .form input[type="password"],
-    .form textarea {
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      font: inherit;
-      color: var(--form-text);
-      background: #fff;
-      border: 1px solid var(--form-border);
-      border-radius: 8px;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .form textarea {
-      resize: vertical;
-      min-height: 90px;
-      line-height: 1.5;
-    }
-
-    .form input:hover,
-    .form textarea:hover { border-color: var(--form-border-hv); }
-
-    .form input:focus,
-    .form textarea:focus {
-      outline: none;
-      border-color: var(--form-focus);
-      box-shadow: 0 0 0 3px var(--form-focus-ring);
-    }
-
-    .form input:user-invalid,
-    .form textarea:user-invalid {
-      border-color: var(--form-danger);
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.75rem 1.25rem;
-      font: inherit;
-      font-weight: 600;
-      color: #fff;
-      background: var(--form-focus);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.05s, box-shadow 0.15s;
-    }
-
-    .btn:hover  { background: #1d4ed8; }
-    .btn:active { transform: translateY(1px); }
-    .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--form-focus-ring); }
-    .btn:disabled { background: #93b4f5; cursor: not-allowed; }
-
-    .notice {
-      margin: 0;
-      min-height: 1.25em;
-      font-size: 0.875rem;
-      color: var(--form-muted);
-      text-align: center;
-    }
-    .notice.is-success { color: var(--form-success); }
-    .notice.is-error   { color: var(--form-danger); }
-
-    input[name="botcheck"] { display: none !important; }
-  </style>
+  <title>Create Account</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'backend/Register.css' %}">
 </head>
 <body>
 
-  <form class="form" id="signup-form"  method="POST" novalidate>
+  <form class="form" id="signup-form" novalidate>
     {% csrf_token %}
     <h1>Create your account</h1>
     <p class="subtitle">Join us — it only takes a minute.</p>
 
-    <!-- Web3Forms access key -->
-    <input type="hidden" name="access_key" value="03befde3-0b62-4f99-9746-cce189561cb8">
-    <!-- Spam honeypot -->
-    <input type="checkbox" name="botcheck">
-    <!-- Email subject -->
-    <input type="hidden" name="subject" value="New user signup">
+    <!-- Honeypot: hidden from humans, bots tend to tick it -->
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
     <label>Full name
       <input type="text" name="name" autocomplete="name" required>
@@ -185,12 +33,12 @@
     </label>
 
     <label>Password
-      <input type="password" id="password" name="password"
+      <input type="password" name="password"
              autocomplete="new-password" minlength="8" required>
     </label>
 
     <label>Confirm password
-      <input type="password" id="password_confirm" name="password_confirm"
+      <input type="password" name="password_confirm"
              autocomplete="new-password" minlength="8" required>
     </label>
 
@@ -204,73 +52,31 @@
   </form>
 
   <script>
-    const form   = document.getElementById('signup-form');
-    const notice = form.querySelector('.notice');
-    const submit = form.querySelector('button[type="submit"]');
-
-    function setNotice(msg, type) {
-      notice.textContent = msg;
-      notice.classList.remove('is-success', 'is-error');
-      if (type) notice.classList.add(`is-${type}`);
-    }
-
-    // Client-side checks (native validation is bypassed via novalidate)
-    function validate() {
-      if (!form.name.value.trim())
-        return 'Please enter your full name.';
-
-      if (!/^[a-zA-Z0-9_]{3,20}$/.test(form.username.value))
-        return 'Username must be 3–20 letters, numbers, or underscores.';
-
-      if (!form.email.checkValidity())
-        return 'Please enter a valid email address.';
-
-      if (form.password.value.length < 8)
-        return 'Password must be at least 8 characters.';
-
-      if (form.password.value !== form.password_confirm.value)
-        return 'Passwords do not match.';
-
-      if (!form.terms.checked)
-        return 'You must agree to the terms of service.';
-
-      return null;
-    }
+    const form = document.getElementById('signup-form');
+    const notice = document.querySelector('.notice');
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      notice.textContent = '';
 
-      const error = validate();
-      if (error) {
-        setNotice(error, 'error');
-        return;
-      }
+      const response = await fetch("{% url 'signup_api' %}", {
+        method: 'POST',
+        headers: { 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value },
+        body: new FormData(form),
+      });
+      const result = await response.json();
 
-      setNotice('Creating account…');
-      submit.disabled = true;
-
-      try {
-        const res  = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success) {
-          setNotice('Account created! Check your email to confirm.', 'success');
-          form.reset();
-        } else {
-          setNotice(data.message || 'Signup failed. Please try again.', 'error');
-        }
-      } catch {
-        setNotice('Network error. Please check your connection and t
-ry again.', 'error');
-      } finally {
-        submit.disabled = false;
+      if (result.ok) {
+        notice.textContent = result.message;
+        notice.style.color = 'green';
+        form.reset();
+      } else {
+        notice.textContent = result.errors
+          ? Object.values(result.errors).join(' ')
+          : result.error;
+        notice.style.color = 'red';
       }
     });
   </script>
-
 </body>
 </html>
